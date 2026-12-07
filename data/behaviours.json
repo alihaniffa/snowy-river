@@ -1,0 +1,11 @@
+[
+  {
+    "id": "licking_chewing",
+    "name": "Licking and chewing",
+    "looksLike": "Mouth working, often with head lowering",
+    "meaning": "Releasing tension, processing",
+    "triggers": ["pressure_released"],
+    "correctResponse": "Pause and give the horse a moment",
+    "wrongResponseResult": "Rushing on loses the learning moment"
+  }
+]

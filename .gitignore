@@ -1,0 +1,13 @@
+# Godot 4
+.godot/
+/android/
+
+# .NET build output
+.mono/
+bin/
+obj/
+*.user
+
+# OS files
+.DS_Store
+Thumbs.db

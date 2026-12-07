@@ -1,0 +1,45 @@
+[gd_scene format=3 uid="uid://dvh36yfkpnkd4"]
+
+[ext_resource type="Script" uid="uid://clcio5nyyk7to" path="res://scripts/Horse/HorseController.cs" id="1_horse"]
+
+[sub_resource type="StandardMaterial3D" id="Mat_ground"]
+albedo_color = Color(0.45, 0.6, 0.3, 1)
+
+[sub_resource type="PlaneMesh" id="Mesh_ground"]
+material = SubResource("Mat_ground")
+size = Vector2(40, 40)
+
+[sub_resource type="StandardMaterial3D" id="Mat_horse"]
+albedo_color = Color(0.45, 0.28, 0.15, 1)
+
+[sub_resource type="CapsuleMesh" id="Mesh_horse"]
+material = SubResource("Mat_horse")
+radius = 0.6
+height = 2.4
+
+[node name="Main" type="Node3D" unique_id=462441901]
+
+[node name="Sun" type="DirectionalLight3D" parent="." unique_id=754158786]
+transform = Transform3D(0.87758255, -0.37554693, 0.2980157, 0, 0.62161, 0.7833269, -0.47942555, -0.687434, 0.54551405, 0, 10, 0)
+shadow_enabled = true
+
+[node name="Camera3D" type="Camera3D" parent="." unique_id=76787617]
+transform = Transform3D(1, 0, 0, 0, 0.9553365, 0.29552022, 0, -0.29552022, 0.9553365, 0, 3, 7)
+
+[node name="Ground" type="MeshInstance3D" parent="." unique_id=376100030]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.0121589, -0.074934125, 0.59959245)
+mesh = SubResource("Mesh_ground")
+
+[node name="Horse" type="Node3D" parent="." unique_id=1881003777]
+script = ExtResource("1_horse")
+
+[node name="Body" type="MeshInstance3D" parent="Horse" unique_id=1803459352]
+transform = Transform3D(-3.6199901e-06, -1, 0, 1, -3.6199901e-06, 0, 0, 0, 1, 0, 1.2, 0)
+mesh = SubResource("Mesh_horse")
+
+[node name="StateLabel" type="Label3D" parent="Horse" unique_id=762885934]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.8, 0)
+billboard = 1
+text = "Loading..."
+font_size = 40
+outline_size = 8
