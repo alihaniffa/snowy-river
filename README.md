@@ -1,4 +1,4 @@
-# Horse Valley
+# Snowy River
 
 A 3D horse farm and breeding sim built in Godot 4 with C#. Horses behave from a simulated internal state, and players learn to read body language and use pressure and release, the way real horse training works.
 

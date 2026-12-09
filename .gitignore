@@ -11,3 +11,6 @@ obj/
 # OS files
 .DS_Store
 Thumbs.db
+
+# Private design notes (story spoilers stay off GitHub)
+docs/story.md

@@ -9,7 +9,7 @@ namespace HorseValley.Horse;
 /// </summary>
 public partial class HorseController : Node3D
 {
-    [Export] public float BaselineArousal { get; set; } = 0.3f;
+    [Export] public float BaselineTension { get; set; } = 0.3f;
     [Export] public float Sensitivity { get; set; } = 1f;
 
     private HorseState _state = null!;
@@ -18,7 +18,7 @@ public partial class HorseController : Node3D
 
     public override void _Ready()
     {
-        _state = new HorseState(new Temperament(BaselineArousal, Sensitivity));
+        _state = new HorseState(new Temperament(BaselineTension, Sensitivity));
         _label = GetNode<Label3D>("StateLabel");
     }
 
@@ -47,6 +47,6 @@ public partial class HorseController : Node3D
             : _state.IsUnderPressure ? "Applying pressure..."
             : "Resting";
 
-        _label.Text = $"{status}\nArousal {_state.Arousal:P0}   Trust {_state.Trust:P0}\n{_lastResult}";
+        _label.Text = $"{status}\nTension {_state.Tension:P0}   Trust {_state.Trust:P0}\n{_lastResult}";
     }
 }
