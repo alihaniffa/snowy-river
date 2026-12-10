@@ -37,6 +37,7 @@ public partial class HorseController : Node3D
                 ReleaseQuality.Good => "Good release! Trust up.",
                 ReleaseQuality.Late => "Too late. The horse got tense.",
                 ReleaseQuality.Early => "Too early. Nothing learned.",
+                ReleaseQuality.Tense => "Too late. The horse got tense.",
                 _ => _lastResult
             };
         }
@@ -44,7 +45,9 @@ public partial class HorseController : Node3D
         _state.Tick((float)delta);
 
         string status = _state.IsGiving ? "Horse is giving! Release now"
+            : _state.IsTrustDraining ? "Horse is tense! Trust is draining..."
             : _state.IsUnderPressure ? "Applying pressure..."
+            : _state.IsTrustBlocked ? "Horse is too tense to learn trust."
             : "Resting";
 
         _label.Text = $"{status}\nTension {_state.Tension:P0}   Trust {_state.Trust:P0}\n{_lastResult}";
